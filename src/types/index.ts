@@ -34,4 +34,12 @@ export interface YouTubeAuthResponse {
   };
 }
 
+export interface YouTubeProfileResponse {
+  success: boolean;
+  data: {
+    title: string;
+    thumbnailUrl?: string;
+  };
+}
+
 export type ImportStatus = "PENDING" | "RUNNING" | "DONE" | "FAILED";

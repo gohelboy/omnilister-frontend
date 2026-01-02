@@ -98,9 +98,9 @@ export function ImportProgress({ importId, onClose }: ImportProgressProps) {
   };
 
   return (
-    <div className="p-4 sm:p-6 space-y-5 sm:space-y-6">
+    <div className="p-6 sm:p-8 space-y-6 sm:space-y-8">
       {/* Header Info */}
-      <div className="space-y-4">
+      <div className="space-y-5">
         {/* Progress Bar */}
         <ProgressBar
           value={
@@ -115,20 +115,19 @@ export function ImportProgress({ importId, onClose }: ImportProgressProps) {
         />
 
         {data.youtubePlaylistId && (
-          <div className="pt-2">
-            <Button
-              onClick={() =>
-                window.open(
-                  `https://www.youtube.com/playlist?list=${data.youtubePlaylistId}`,
-                  "_blank"
-                )
-              }
-              className="w-full"
-              variant="outline"
-            >
-              View YouTube Playlist <ArrowRight className="w-4 h-4" />
-            </Button>
-          </div>
+          <Button
+            onClick={() =>
+              window.open(
+                `https://www.youtube.com/playlist?list=${data.youtubePlaylistId}`,
+                "_blank"
+              )
+            }
+            className="w-full h-12 font-medium border border-stone-200 bg-white hover:bg-stone-50 hover:border-stone-300 text-stone-900 shadow-sm hover:shadow-md transition-all duration-200 rounded-xl"
+            variant="outline"
+          >
+            <span>View YouTube Playlist</span>
+            <ArrowRight className="w-4 h-4 ml-2" />
+          </Button>
         )}
 
         {/* Stats */}
@@ -136,9 +135,9 @@ export function ImportProgress({ importId, onClose }: ImportProgressProps) {
 
         {/* Real-time indicator */}
         {isRunning && (
-          <div className="flex items-center justify-center gap-2 py-2">
-            <div className="w-2 h-2 bg-blue-500 rounded-full animate-pulse" />
-            <p className="text-xs text-stone-500">
+          <div className="flex items-center justify-center gap-2 py-3 px-4 rounded-lg bg-blue-50/50 border border-blue-100/60">
+            <div className="w-2 h-2 bg-blue-500 rounded-full animate-pulse shadow-sm shadow-blue-500/50" />
+            <p className="text-xs font-medium text-blue-700">
               {lastUpdateDisplay
                 ? `Updated ${lastUpdateDisplay}`
                 : "Live updates"}
@@ -174,15 +173,15 @@ export function ImportProgress({ importId, onClose }: ImportProgressProps) {
 
             {isRunning && processingTracks.length > 0 && (
               <TabsContent value="processing" className="mt-0">
-                <div className="mb-2 px-1">
-                  <p className="text-xs text-stone-500">
+                <div className="mb-3 px-1">
+                  <p className="text-xs font-medium text-stone-500">
                     {processingTracks.filter((t) => t.status === "PROCESSING")
                       .length > 0
                       ? "Currently processing tracks..."
                       : "Waiting to process..."}
                   </p>
                 </div>
-                <div className="space-y-1.5 max-h-[400px] overflow-y-auto pr-1">
+                <div className="space-y-2 max-h-[400px] overflow-y-auto pr-1">
                   {processingTracks
                     .sort((a, b) => {
                       // Sort: PROCESSING first, then PENDING

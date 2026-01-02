@@ -62,9 +62,9 @@ export function TrackItem({ track, showStatus = false }: TrackItemProps) {
     <motion.div
       initial={{ opacity: 0, y: 2 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.15 }}
+      transition={{ duration: 0.2 }}
       className={cn(
-        "flex items-center gap-3 p-2.5 rounded-lg border transition-colors hover:bg-stone-50/50",
+        "flex items-center gap-3 p-3 rounded-xl border transition-all duration-200 hover:shadow-sm",
         config.bg,
         config.border
       )}
@@ -78,15 +78,15 @@ export function TrackItem({ track, showStatus = false }: TrackItemProps) {
 
       {/* Track info */}
       <div className="flex-1 min-w-0">
-        <div className="text-sm font-medium text-stone-900 truncate">
+        <div className="text-sm font-medium text-stone-900 truncate leading-tight">
           {track.title}
         </div>
-        <div className="flex items-center gap-1.5 text-xs text-stone-500 mt-0.5">
+        <div className="flex items-center gap-1.5 text-xs text-stone-500 mt-1">
           <span className="truncate">{track.artist}</span>
           {track.errorMessage && (
             <>
               <span className="text-stone-300">·</span>
-              <span className="text-amber-600 truncate text-[11px]">
+              <span className="text-amber-600 truncate text-[11px] font-medium">
                 {track.errorMessage}
               </span>
             </>

@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useAuth } from "@clerk/nextjs";
 import { importsApi } from "@/lib/api";
+import { useQuery } from "@tanstack/react-query";
 
 export function useYouTubeAuth() {
   const { getToken } = useAuth();
@@ -26,4 +27,32 @@ export function useYouTubeAuth() {
   };
 
   return { connect, connecting, error };
+}
+
+/**
+ * Hook to fetch YouTube profile information
+ */
+export function useYouTubeProfile() {
+  const { getToken, isSignedIn } = useAuth();
+
+  const { data, isLoading, error, refetch } = useQuery({
+    queryKey: ["youtube-profile"],
+    queryFn: async () => {
+      const token = await getToken();
+      if (!token) throw new Error("Not authenticated");
+      const response = await importsApi.getYouTubeProfile(token);
+      return response.data;
+    },
+    enabled: isSignedIn === true,
+    retry: false,
+    refetchOnWindowFocus: false,
+  });
+
+  return {
+    profile: data,
+    isLoading,
+    isConnected: !!data && !error,
+    error: error ? (error instanceof Error ? error.message : "Failed to fetch profile") : null,
+    refetch,
+  };
 }

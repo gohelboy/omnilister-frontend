@@ -98,7 +98,7 @@ export function ImportList({ onSelectImport }: ImportListProps) {
               return;
             }
           }}
-          className="w-full text-left p-4 sm:p-5 rounded-xl border border-stone-200 bg-white hover:border-stone-300 hover:bg-stone-50/50 hover:shadow-sm transition-all duration-200 group active:scale-[0.98]"
+          className="w-full text-left p-5 sm:p-6 rounded-xl border border-stone-200/80 bg-white hover:border-stone-300 hover:bg-stone-50/50 hover:shadow-md transition-all duration-200 group active:scale-[0.98] shadow-sm"
           style={{ userSelect: 'text' } as React.CSSProperties}
         >
           <div className="flex items-start justify-between gap-3 sm:gap-4">

@@ -1,4 +1,3 @@
-import { NoTracksInCategoryEmptyState } from "@/components/ui/EmptyState";
 import { TrackItem } from "@/components/ui/TrackItem";
 import type { Track } from "@/types";
 
@@ -25,7 +24,7 @@ export function TrackList({
   }
 
   return (
-    <div className="space-y-1.5">
+    <div className="space-y-2">
       {tracks.map((track) => (
         <TrackItem key={track.id} track={track} />
       ))}

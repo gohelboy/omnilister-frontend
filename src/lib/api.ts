@@ -1,5 +1,5 @@
 import axios from "axios";
-import type { ImportResponse, YouTubeAuthResponse } from "@/types";
+import type { ImportResponse, YouTubeAuthResponse, YouTubeProfileResponse } from "@/types";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
@@ -17,7 +17,7 @@ api.interceptors.request.use((config) => {
 });
 
 // Re-export types for convenience
-export type { ImportResponse, YouTubeAuthResponse };
+export type { ImportResponse, YouTubeAuthResponse, YouTubeProfileResponse };
 export type { Track } from "@/types";
 
 export interface ImportListItem {
@@ -77,6 +77,15 @@ export const importsApi = {
 
   getYouTubeAuthUrl: async (token: string): Promise<YouTubeAuthResponse> => {
     const response = await api.get<YouTubeAuthResponse>("/auth/youtube", {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return response.data;
+  },
+
+  getYouTubeProfile: async (token: string): Promise<YouTubeProfileResponse> => {
+    const response = await api.get<YouTubeProfileResponse>("/auth/youtube/profile", {
       headers: {
         Authorization: `Bearer ${token}`,
       },

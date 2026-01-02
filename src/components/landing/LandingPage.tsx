@@ -16,6 +16,7 @@ import { motion } from "framer-motion";
 import { ArrowLeft, CheckCircle2, FileText, X } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useYouTubeProfile } from "@/hooks/useYouTubeAuth";
 import { Hero } from "./Hero";
 import { LandingFooter } from "./LandingFooter";
 import { LandingHeader } from "./LandingHeader";
@@ -31,6 +32,11 @@ export function LandingPage() {
   const [activeImportId, setActiveImportId] = useState<string | null>(null);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [showImportList, setShowImportList] = useState(true);
+  const {
+    profile: youtubeProfile,
+    isConnected: isYouTubeConnected,
+    refetch: refetchProfile,
+  } = useYouTubeProfile();
 
   // Restore active import ID from localStorage on mount
   useEffect(() => {
@@ -76,6 +82,8 @@ export function LandingPage() {
 
     if (youtubeStatus === "true") {
       setYoutubeConnected(true);
+      // Refetch profile when YouTube is connected
+      refetchProfile();
       const timeout = setTimeout(() => setYoutubeConnected(false), 5000);
       return () => clearTimeout(timeout);
     }
@@ -84,7 +92,7 @@ export function LandingPage() {
       const timeout = setTimeout(() => setYoutubeError(false), 5000);
       return () => clearTimeout(timeout);
     }
-  }, [searchParams]);
+  }, [searchParams, refetchProfile]);
 
   return (
     <div className="min-h-screen flex flex-col bg-white">
@@ -100,35 +108,22 @@ export function LandingPage() {
 
         {/* Show app functionality when signed in */}
         {isLoaded && isSignedIn ? (
-          <div className="bg-black min-h-screen flex items-center py-8 sm:py-12 px-4 sm:px-6">
-            <div className="max-w-2xl w-full mx-auto space-y-4 sm:space-y-6">
-              {youtubeConnected && (
-                <motion.div
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="flex items-center gap-3 px-4 sm:px-5 py-3 sm:py-4 rounded-xl bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200/80 shadow-sm"
-                >
-                  <CheckCircle2 className="w-5 h-5 text-green-600 shrink-0" />
-                  <p className="text-sm font-semibold text-green-900">
-                    YouTube account connected successfully!
-                  </p>
-                </motion.div>
-              )}
-
+          <div className="bg-black min-h-screen flex items-center py-12 sm:py-16 px-4 sm:px-6">
+            <div className="max-w-3xl w-full mx-auto space-y-6 sm:space-y-8">
               {youtubeError && (
                 <motion.div
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="flex items-center gap-3 px-4 sm:px-5 py-3 sm:py-4 rounded-xl bg-gradient-to-r from-red-50 to-rose-50 border border-red-200/80 shadow-sm"
+                  className="flex items-center gap-3 px-5 py-4 rounded-xl bg-red-50/80 border border-red-200/60 backdrop-blur-sm shadow-sm"
                 >
                   <div className="w-5 h-5 rounded-full bg-red-500 shrink-0" />
-                  <p className="text-sm font-semibold text-red-900">
+                  <p className="text-sm font-medium text-red-900">
                     Failed to connect YouTube account. Please try again.
                   </p>
                 </motion.div>
               )}
 
-              <Card className="border-stone-200/60 shadow-lg bg-white">
+              <Card className="border-0 shadow-xl bg-white/80 backdrop-blur-sm">
                 <div className="px-0 py-0">
                   <ImportForm onImportCreated={setActiveImportId} />
                 </div>
@@ -153,8 +148,8 @@ export function LandingPage() {
         }}
         direction="right"
       >
-        <DrawerContent className="max-h-screen sm:max-w-lg">
-          <DrawerHeader className="border-b border-stone-200">
+        <DrawerContent className="sm:max-w-lg">
+          <DrawerHeader className="border-b border-stone-200 shrink-0">
             {showImportList && (
               <Button
                 variant="ghost"
@@ -190,7 +185,10 @@ export function LandingPage() {
               </div>
             </DrawerTitle>
           </DrawerHeader>
-          <div className="flex-1 overflow-y-auto" style={{ userSelect: 'text' } as React.CSSProperties}>
+          <div
+            className="flex-1 overflow-y-auto min-h-0"
+            style={{ userSelect: "text" } as React.CSSProperties}
+          >
             {showImportList ? (
               <div className="p-4 sm:p-6">
                 <ImportList onSelectImport={handleSelectImport} />

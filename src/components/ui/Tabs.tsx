@@ -42,7 +42,7 @@ interface TabsListProps {
 export function TabsList({ children, className }: TabsListProps) {
   return (
     <div
-      className={cn("flex border-b border-stone-200 gap-1", className)}
+      className={cn("flex border-b border-stone-200/60 gap-0.5", className)}
       role="tablist"
     >
       {children}
@@ -75,7 +75,7 @@ export function TabsTrigger({
       id={`tab-${value}`}
       onClick={() => setActiveTab(value)}
       className={cn(
-        "px-3 py-2 text-sm font-medium transition-colors -mb-px border-b-2",
+        "px-4 py-2.5 text-sm font-medium transition-all duration-200 -mb-px border-b-2 relative",
         isActive
           ? "border-stone-900 text-stone-900"
           : "border-transparent text-stone-500 hover:text-stone-700 hover:border-stone-300",
@@ -87,7 +87,7 @@ export function TabsTrigger({
         {typeof count === "number" && (
           <span
             className={cn(
-              "px-1.5 py-0.5 text-xs rounded",
+              "px-2 py-0.5 text-xs font-medium rounded-md",
               isActive
                 ? "bg-stone-900 text-white"
                 : "bg-stone-100 text-stone-600"

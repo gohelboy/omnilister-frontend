@@ -31,31 +31,31 @@ export function ProgressBar({
   return (
     <div className={cn("w-full", className)}>
       {(showLabel || showCount) && (
-        <div className="flex justify-between items-center mb-2">
-          <div className="flex flex-col gap-0.5">
+        <div className="flex justify-between items-center mb-3">
+          <div className="flex flex-col gap-1">
             {label && (
-              <span className="text-sm font-medium text-stone-900">
+              <span className="text-sm font-semibold text-stone-900 tracking-tight">
                 {label}
               </span>
             )}
             {statusText && (
-              <span className="text-xs text-stone-500">{statusText}</span>
+              <span className="text-xs font-medium text-stone-500">{statusText}</span>
             )}
           </div>
           {showCount && total > 0 && (
-            <span className="text-sm font-medium text-stone-600">
+            <span className="text-sm font-semibold text-stone-700">
               {processed} / {total}
             </span>
           )}
           {!showCount && showLabel && (
-            <span className="text-sm font-medium text-stone-600">
+            <span className="text-sm font-semibold text-stone-700">
               {Math.round(percentage)}%
             </span>
           )}
         </div>
       )}
       <div
-        className="w-full bg-stone-100 rounded-full h-1.5 overflow-hidden"
+        className="w-full bg-stone-100 rounded-full h-2 overflow-hidden shadow-inner"
         role="progressbar"
         aria-valuenow={percentage}
         aria-valuemin={0}
@@ -64,8 +64,10 @@ export function ProgressBar({
       >
         <div
           className={cn(
-            "h-full rounded-full transition-all duration-300 ease-out",
-            isComplete ? "bg-green-500" : "bg-blue-500"
+            "h-full rounded-full transition-all duration-500 ease-out shadow-sm",
+            isComplete 
+              ? "bg-gradient-to-r from-emerald-500 to-green-600" 
+              : "bg-gradient-to-r from-blue-500 to-blue-600"
           )}
           style={{ width: `${percentage}%` }}
         />
