@@ -6,6 +6,7 @@ import { useCreateImport } from "@/hooks/useCreateImport";
 import { useYouTubeAuth } from "@/hooks/useYouTubeAuth";
 import { motion } from "framer-motion";
 import {
+  AlertCircle,
   ArrowRight,
   CheckCircle2,
   Link2,
@@ -14,6 +15,7 @@ import {
   Play,
   Sparkles,
   Youtube,
+  X,
 } from "lucide-react";
 import { type FormEvent, useCallback, useState } from "react";
 
@@ -29,6 +31,7 @@ export function ImportForm({ onImportCreated }: ImportFormProps) {
   const { connect, connecting } = useYouTubeAuth();
   const createImport = useCreateImport();
   const [spotifyUrl, setSpotifyUrl] = useState("");
+  const [error, setError] = useState<string | null>(null);
 
   const validateUrl = useCallback((url: string): boolean => {
     if (!url.trim()) {
@@ -50,6 +53,7 @@ export function ImportForm({ onImportCreated }: ImportFormProps) {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    setError(null); // Clear previous errors
 
     if (!validateUrl(spotifyUrl)) {
       return;
@@ -62,9 +66,21 @@ export function ImportForm({ onImportCreated }: ImportFormProps) {
           onImportCreated(response.data.id);
         }
         setSpotifyUrl(""); // Clear the form
+        setError(null); // Clear any errors
       },
-      onError: (error) => {
-        console.error("Failed to create import:", error);
+      onError: (err: any) => {
+        console.error("Failed to create import:", err);
+
+        // Extract error message from axios response
+        let errorMessage = "Failed to create import. Please try again.";
+
+        if (err?.response?.data?.error) {
+          errorMessage = err.response.data.error;
+        } else if (err?.message) {
+          errorMessage = err.message;
+        }
+
+        setError(errorMessage);
       },
     });
   };
@@ -142,6 +158,33 @@ export function ImportForm({ onImportCreated }: ImportFormProps) {
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
+            {/* Error Message */}
+            {error && (
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="flex items-start gap-3 p-3 sm:p-4 rounded-xl bg-red-50 border border-red-200/60"
+              >
+                <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-semibold text-red-900 mb-1">
+                    Import Failed
+                  </p>
+                  <p className="text-xs sm:text-sm text-red-700 leading-relaxed">
+                    {error}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setError(null)}
+                  className="shrink-0 p-1 hover:bg-red-100 rounded transition-colors"
+                  aria-label="Dismiss error"
+                >
+                  <X className="w-4 h-4 text-red-600" />
+                </button>
+              </motion.div>
+            )}
+
             <div className="relative group">
               <Link2 className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-4 h-4 sm:w-5 sm:h-5 text-stone-400 group-focus-within:text-green-600 transition-colors pointer-events-none z-10" />
               <Input

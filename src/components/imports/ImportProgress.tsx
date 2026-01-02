@@ -9,7 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/Tabs";
 import { TrackItem } from "@/components/ui/TrackItem";
 import { useImport } from "@/hooks/useImport";
 import type { Track } from "@/types";
-import { CheckCircle2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
 
 interface ImportProgressProps {
@@ -28,7 +28,7 @@ export function ImportProgress({ importId, onClose }: ImportProgressProps) {
   useEffect(() => {
     const interval = setInterval(() => {
       setLastUpdateDisplay(getLastUpdatedText());
-    }, 1000);
+    }, 2000);
     return () => clearInterval(interval);
   }, [getLastUpdatedText]);
 
@@ -68,7 +68,6 @@ export function ImportProgress({ importId, onClose }: ImportProgressProps) {
 
   const processed = stats.completed + stats.skipped + stats.failed;
   const isRunning = data.status === "RUNNING" || data.status === "PENDING";
-  const isComplete = data.status === "DONE";
 
   // Determine status text based on current state
   const getStatusText = () => {
@@ -114,6 +113,23 @@ export function ImportProgress({ importId, onClose }: ImportProgressProps) {
           total={stats.total}
           statusText={isRunning ? getStatusText() : undefined}
         />
+
+        {data.youtubePlaylistId && (
+          <div className="pt-2">
+            <Button
+              onClick={() =>
+                window.open(
+                  `https://www.youtube.com/playlist?list=${data.youtubePlaylistId}`,
+                  "_blank"
+                )
+              }
+              className="w-full"
+              variant="outline"
+            >
+              View YouTube Playlist <ArrowRight className="w-4 h-4" />
+            </Button>
+          </div>
+        )}
 
         {/* Stats */}
         <ImportStats stats={stats} />
@@ -201,43 +217,6 @@ export function ImportProgress({ importId, onClose }: ImportProgressProps) {
               <TrackList tracks={failedTracks} title="Failed" />
             </TabsContent>
           </Tabs>
-        </div>
-      )}
-
-      {/* Completion Message */}
-      {isComplete && tracks.length > 0 && (
-        <div className="p-4 rounded-lg bg-green-50 border border-green-200">
-          <div className="flex items-center gap-2 mb-2">
-            <CheckCircle2 className="w-5 h-5 text-green-600" />
-            <p className="text-sm font-semibold text-green-900">
-              Import completed successfully!
-            </p>
-          </div>
-          <p className="text-xs text-green-700">
-            {stats.completed} {stats.completed === 1 ? "track" : "tracks"}{" "}
-            imported
-            {stats.skipped > 0 && `, ${stats.skipped} skipped`}
-            {stats.failed > 0 && `, ${stats.failed} failed`}
-            {stats.total > 0 && ` (${stats.total} total)`}
-          </p>
-        </div>
-      )}
-
-      {/* Actions */}
-      {isComplete && data.youtubePlaylistId && (
-        <div className="pt-2">
-          <Button
-            onClick={() =>
-              window.open(
-                `https://www.youtube.com/playlist?list=${data.youtubePlaylistId}`,
-                "_blank"
-              )
-            }
-            className="w-full"
-            variant="outline"
-          >
-            View YouTube Playlist →
-          </Button>
         </div>
       )}
     </div>

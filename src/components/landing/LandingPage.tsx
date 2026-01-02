@@ -190,7 +190,7 @@ export function LandingPage() {
               </div>
             </DrawerTitle>
           </DrawerHeader>
-          <div className="flex-1 overflow-y-auto">
+          <div className="flex-1 overflow-y-auto" style={{ userSelect: 'text' } as React.CSSProperties}>
             {showImportList ? (
               <div className="p-4 sm:p-6">
                 <ImportList onSelectImport={handleSelectImport} />

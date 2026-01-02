@@ -63,10 +63,25 @@ function DrawerContent({
           "data-[vaul-drawer-direction=left]:inset-y-0 data-[vaul-drawer-direction=left]:left-0 data-[vaul-drawer-direction=left]:w-3/4 data-[vaul-drawer-direction=left]:border-r data-[vaul-drawer-direction=left]:sm:max-w-sm",
           className
         )}
+        onPointerDownOutside={(e) => {
+          // Don't close drawer if user is selecting text inside
+          const target = e.target as HTMLElement;
+          const drawerContent = target.closest('[data-slot="drawer-content"]');
+          if (drawerContent) {
+            const selection = window.getSelection();
+            if (selection && selection.toString().length > 0) {
+              e.preventDefault();
+              return;
+            }
+          }
+        }}
+        style={{ userSelect: "text" } as React.CSSProperties}
         {...props}
       >
-        <div className="bg-stone-200 mx-auto mt-4 hidden h-1.5 w-[100px] shrink-0 rounded-full group-data-[vaul-drawer-direction=bottom]/drawer-content:block" />
-        {children}
+        <div className="bg-stone-200 mx-auto mt-4 hidden h-1.5 w-[100px] shrink-0 rounded-full group-data-[vaul-drawer-direction=bottom]/drawer-content:block select-none" />
+        <div style={{ userSelect: "text" } as React.CSSProperties}>
+          {children}
+        </div>
       </DrawerPrimitive.Content>
     </DrawerPortal>
   );

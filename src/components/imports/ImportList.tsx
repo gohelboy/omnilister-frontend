@@ -81,8 +81,25 @@ export function ImportList({ onSelectImport }: ImportListProps) {
       {data.map((importItem) => (
         <button
           key={importItem.id}
-          onClick={() => onSelectImport(importItem.id)}
+          onClick={(e) => {
+            // Only trigger click if not selecting text
+            const selection = window.getSelection();
+            if (selection && selection.toString().length > 0) {
+              e.preventDefault();
+              return;
+            }
+            onSelectImport(importItem.id);
+          }}
+          onMouseDown={(e) => {
+            // Allow text selection by not preventing default on mousedown
+            const target = e.target as HTMLElement;
+            // Only prevent if clicking on non-text elements
+            if (target.tagName === 'BUTTON' || target.closest('button')) {
+              return;
+            }
+          }}
           className="w-full text-left p-4 sm:p-5 rounded-xl border border-stone-200 bg-white hover:border-stone-300 hover:bg-stone-50/50 hover:shadow-sm transition-all duration-200 group active:scale-[0.98]"
+          style={{ userSelect: 'text' } as React.CSSProperties}
         >
           <div className="flex items-start justify-between gap-3 sm:gap-4">
             <div className="flex-1 min-w-0">
